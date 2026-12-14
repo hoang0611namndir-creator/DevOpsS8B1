@@ -1,0 +1,21 @@
+name: QuickBite Docker DooD CI
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  docker-dood-test:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker daemon connection
+        run: |
+          docker version
+          docker info
+
+      - name: Build Docker image
+        run: docker build -t quickbite-dood-test:latest .
